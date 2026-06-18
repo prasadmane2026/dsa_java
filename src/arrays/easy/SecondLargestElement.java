@@ -24,15 +24,18 @@ public class SecondLargestElement {
     public  static  int  findElem(int[] arr){
 
         int largest = Integer.MIN_VALUE;
-        int second_smallest = Integer.MAX_VALUE;
+        int second_largest = Integer.MAX_VALUE;
 
         for(int i = 0; i < arr.length; i++){
             if(arr[i] > largest) {
-                second_smallest = largest;
-
+                
+                second_largest = largest;
                 largest = arr[i];
+                
+            }else if(nums[i] > second_largest && nums[i] != largest){
+                second_largest = nums[i];
             }
         }
-         return second_smallest;
+         return second_largest;
     }
 }
